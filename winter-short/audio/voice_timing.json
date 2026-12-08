@@ -1,0 +1,132 @@
+{
+ "voice": "am_michael",
+ "total": 46.30108333333332,
+ "lines": [
+  {
+   "id": "S01",
+   "text": "It's January. He's sick, dried out, and exhausted,",
+   "t0": 0.25,
+   "t1": 3.409666666666667
+  },
+  {
+   "id": "S02",
+   "text": "and he did it to himself.",
+   "t0": 3.4596666666666667,
+   "t1": 4.747541666666667
+  },
+  {
+   "id": "S03",
+   "text": "Here are 5 common winter mistakes",
+   "t0": 4.867541666666667,
+   "t1": 6.920708333333334
+  },
+  {
+   "id": "S04",
+   "text": "that quietly harm your health.",
+   "t0": 6.960708333333334,
+   "t1": 8.544958333333334
+  },
+  {
+   "id": "S05",
+   "text": "First: drinking less water",
+   "t0": 8.664958333333333,
+   "t1": 10.278833333333333
+  },
+  {
+   "id": "S06",
+   "text": "because you don't feel thirsty.",
+   "t0": 10.318833333333332,
+   "t1": 11.773583333333333
+  },
+  {
+   "id": "S07",
+   "text": "Your body and kidneys still need full hydration.",
+   "t0": 11.893583333333332,
+   "t1": 14.595833333333331
+  },
+  {
+   "id": "S08",
+   "text": "Second: taking antibiotics for a cold or flu.",
+   "t0": 14.71583333333333,
+   "t1": 17.57420833333333
+  },
+  {
+   "id": "S09",
+   "text": "Most winter infections are viral.",
+   "t0": 17.694208333333332,
+   "t1": 19.75058333333333
+  },
+  {
+   "id": "S10",
+   "text": "Antibiotics won't cure them.",
+   "t0": 19.870583333333332,
+   "t1": 21.471125
+  },
+  {
+   "id": "S11",
+   "text": "Third: running heaters in sealed rooms with no fresh air.",
+   "t0": 21.591125,
+   "t1": 24.750583333333335
+  },
+  {
+   "id": "S12",
+   "text": "It dries your airways,",
+   "t0": 24.870583333333336,
+   "t1": 26.100875000000002
+  },
+  {
+   "id": "S13",
+   "text": "and fuel heaters can fill the room",
+   "t0": 26.150875000000003,
+   "t1": 28.017166666666668
+  },
+  {
+   "id": "S14",
+   "text": "with carbon monoxide.",
+   "t0": 28.057166666666667,
+   "t1": 29.421958333333333
+  },
+  {
+   "id": "S15",
+   "text": "Fourth: ignoring your Vitamin D when sunlight is scarce.",
+   "t0": 29.541958333333334,
+   "t1": 33.013125
+  },
+  {
+   "id": "S16",
+   "text": "Low levels bring fatigue and weaker immunity.",
+   "t0": 33.133125,
+   "t1": 35.85091666666666
+  },
+  {
+   "id": "S17",
+   "text": "Fifth: scalding hot showers with no moisturizer after.",
+   "t0": 35.97091666666666,
+   "t1": 39.399583333333325
+  },
+  {
+   "id": "S18",
+   "text": "That damages your skin barrier.",
+   "t0": 39.51958333333332,
+   "t1": 41.188374999999986
+  },
+  {
+   "id": "S19",
+   "text": "Stay healthy this winter.",
+   "t0": 41.308374999999984,
+   "t1": 42.61404166666665
+  },
+  {
+   "id": "S20",
+   "text": "Get a simple blood test",
+   "t0": 42.73404166666665,
+   "t1": 44.01854166666665
+  },
+  {
+   "id": "S21",
+   "text": "to check your Vitamin D.",
+   "t0": 44.05854166666665,
+   "t1": 45.481083333333316
+  }
+ ]
+}

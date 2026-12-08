@@ -32,6 +32,21 @@ SCRIPT = [
 ]
 
 WORDS, TOTAL = time_words(SCRIPT)
+import json, os, re as _re
+_VT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio", "voice_timing.json")
+if os.path.exists(_VT):
+    # hang every word on the real voiceover: each line's words spread across its clip by length
+    _vt = json.load(open(_VT))
+    WORDS = []
+    for ln in _vt["lines"]:
+        ws = ln["text"].replace("Vitamin D", "Vitamin\u00a0D").split(" ")
+        wts = [len(_re.sub(r"[^A-Za-z0-9]", "", w)) + 2.2 for w in ws]
+        t, span = ln["t0"], ln["t1"] - ln["t0"]
+        for w, wt_ in zip(ws, wts):
+            d = span * wt_ / sum(wts)
+            WORDS.append((ln["id"], w, t, t + d))
+            t += d
+    TOTAL = _vt["total"]
 CAPTIONS = chunk_captions(WORDS)
 SHOT_T = {}
 for sid, w, t0, t1 in WORDS:
@@ -389,9 +404,9 @@ shot("S20", "pharmacy", "INSERT", "Dr. Pell's hand holds up a blood-test tube; h
 # ---------------------------------------------------------------- S21 CU Toma grin + vitamin D
 def d21(t):
     e = seq(t, [(0, "neutral"), (0.2, "smug"), (0.9, "blink"), (1.0, "smug")])
-    s = figure("toma", 700, 1480, 0.8, e, arms=(spr(t, 0.15, 8, 125), -8), poses=("fist", "open"), head_rot=-6, t=t, look=(0.6, -0.2),
-               held=(g(vitd_softgel(0, 0, 1.0, -20, "vd21"), "translate(0,90) scale(1.6)"), None))
-    s += sparkle(700, 1290, 24 * abs(math.sin(t * 6)))
+    s = figure("toma", 700, 1480, 0.8, e, arms=(spr(t, 0.15, 8, 165), -8), poses=("fist", "open"), head_rot=-6, t=t, look=(-0.6, -0.2),
+               held=(g(vitd_softgel(0, 0, 1.0, -20, "vd21"), "translate(10,-95) scale(1.7)"), None))
+    s += sparkle(684, 1342, 22 * abs(math.sin(t * 6)))
     return s
 
 
