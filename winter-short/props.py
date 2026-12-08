@@ -92,13 +92,17 @@ def vial(cx, cy, s=1.0, rot=0, seed="vl"):
     return g(o, f"translate({cx},{cy}) rotate({rot}) scale({s})")
 
 
-def kidney(cx, cy, s=1.0, seed="kd", sad=True):
+def kidney(cx, cy, s=1.0, seed="kd", sad=True, happy=False):
     o = shape([(-40, -70), (20, -80), (60, -40), (50, 0), (30, 10), (56, 40), (40, 80), (-30, 80), (-60, 20), (-60, -30)], SKIN_SH, seed, w=3.6)
     o += shape(ell(-20, -30, 16, 10, 8), SKIN, (seed, "hl"), outline=False)
     if sad:
         o += eye(-24, -6, 9, "sad", (0, 0.3), 0.5, -1, (seed, "e1"), skin=SKIN_SH)
         o += eye(10, -6, 9, "sad", (0, 0.3), 0.5, 1, (seed, "e2"), skin=SKIN_SH)
         o += frown(-6, 30, 26, (seed, "f"))
+    elif happy:
+        o += eye(-24, -6, 9, "smug", (0, 0), 0.5, -1, (seed, "e1"), skin=SKIN_SH)
+        o += eye(10, -6, 9, "smug", (0, 0), 0.5, 1, (seed, "e2"), skin=SKIN_SH)
+        o += grin(-6, 26, 40, 20, (seed, "g"), gums=False, nteeth=5)
     return g(o, f"translate({cx},{cy}) scale({s})")
 
 

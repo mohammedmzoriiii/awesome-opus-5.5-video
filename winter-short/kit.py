@@ -572,6 +572,22 @@ def hand(cx, cy, s=1.0, rot=0.0, lit=True, ring=False, pose="open", seed=0, flip
         out += finger((-6, -26), -0.3, 40, 18, (seed, "th"), fill, True, 0.45)
         for k in range(4):
             out += dot(10, -18 + k * 14, 2.2, INK, 0.7)  # knuckle bumps
+    elif pose.startswith("count"):
+        n = int(pose[5:])
+        out += shape([(-30, -22), (24, -30), (32, 4), (22, 32), (-22, 34), (-34, 6)], fill, (seed, "palm"), w=3.4)
+        lens = [58, 66, 62, 50]
+        for k in range(4):
+            base = (-20 + k * 14, -24 - (3 if k in (1, 2) else 0))
+            if k < n:
+                out += finger(base, -math.pi / 2 - 0.3 + k * 0.2, lens[k], 16, (seed, "f", k), fill, True, 0.03)
+            else:
+                out += shape(ell(base[0], base[1] - 4, 9, 11, 8, 0.05, (seed, "fold", k)), fill, (seed, "fold", k), w=2.4, breaks=1)
+                out += ink([(base[0] - 5, base[1] - 2), (base[0] + 5, base[1] - 2)], 1.4, (seed, "fc", k))
+        if n >= 5:
+            out += finger((-26, 0), math.pi + 0.9, 44, 19, (seed, "th"), fill, True, 0.1)
+        else:
+            out += finger((-26, 8), -0.1, 34, 18, (seed, "thf"), fill, True, 0.5)
+        out += ink(arc(-4, 6, 18, 14, 200, 300, 6), 1.6, (seed, "palmline"))
     else:
         out += shape([(-30, -22), (24, -30), (32, 4), (22, 32), (-22, 34), (-34, 6)], fill, (seed, "palm"), w=3.4)
         spread = {"open": 0.28, "point": 0.12, "hold": 0.18, "splay": 0.45}[pose]
